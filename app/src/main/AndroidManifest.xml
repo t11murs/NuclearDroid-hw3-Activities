@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.NuclearDroidhw3Activities">
+
+        <activity
+            android:name=".ActivityA"
+            android:exported="true"
+            android:label="Activity A"
+            android:launchMode="singleTask"
+            android:taskAffinity="com.example.nucleardroid_hw3_activities.stackA">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Стек #2: B и C живут вместе -->
+        <activity
+            android:name=".ActivityB"
+            android:exported="true"
+            android:label="Activity B"
+            android:taskAffinity="com.example.nucleardroid_hw3_activities.stackBC" />
+
+        <activity
+            android:name=".ActivityC"
+            android:exported="true"
+            android:label="Activity C"
+            android:taskAffinity="com.example.nucleardroid_hw3_activities.stackBC" />
+
+    </application>
+
+</manifest>
